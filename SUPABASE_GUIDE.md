@@ -60,5 +60,23 @@ Cuando estés listo para subir tus cambios a `WeedClub Prod`:
    ```
 3. *(Opcional)* Si realizaste cambios manuales en Prod que no están en local, usa `npx supabase db pull` antes de empujar.
 
+## 6. Activar Google Maps para el directorio de Lanzarote
+
+1. Aplica la migración `20261212090000_google_place_links.sql` en el Supabase que utiliza la web.
+2. Usa una cuenta existente de Supabase Auth con inicio de sesión de Google o Apple. Desde el SQL Editor de Supabase, autoriza únicamente el UUID de esa cuenta. Conserva el resto de sus metadatos y vuelve a iniciar sesión después del cambio. Si el retorno del inicio de sesión abre Perfil, entra de nuevo al panel con la sesión iniciada:
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb)
+     || '{"weedclub_role":"directory_admin"}'::jsonb
+   where id = 'REEMPLAZAR_POR_EL_UUID_DE_TU_USUARIO';
+   ```
+
+3. En Google Cloud habilita [Maps JavaScript API y Places UI Kit](https://developers.google.com/maps/documentation/javascript/places-ui-kit/get-started). Crea una clave web con restricciones de sitio para `https://weedclub.app/*` y `https://www.weedclub.app/*`. Restringe la clave a esas dos APIs. Para desarrollo, autoriza el dominio local en una clave separada.
+4. Añade `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` en las variables del proyecto web de Vercel y vuelve a desplegar. Para desarrollo, añádela a `apps/web/.env.local`. Es una clave de navegador y se protege con las restricciones del paso anterior.
+5. Abre `/dashboard/clubes/google`. Usa **Buscar coincidencia** para vincular una ficha existente, o **Crear un club nuevo** para guardar un borrador y luego publicarlo. Busca por nombre o localidad para comprobar la coincidencia en la vista previa.
+
+WeedClub guarda el identificador de Google para cada ficha. El nombre editorial, la dirección y las coordenadas de una ficha nueva se añaden desde el club u otra fuente autorizada. Las fotos y los créditos de Google se muestran desde su componente cuando se abre la pestaña **Fotos**, sin copiar las imágenes a Supabase.
+
 ---
 **Siguiente Paso Inmediato:** Una vez hayas vinculado tu proyecto Dev y corrido `npx supabase db push`, avísame. Yo ejecutaré el script de validación `scripts/validate-infra.js` para asegurar que todo funciona perfecto.

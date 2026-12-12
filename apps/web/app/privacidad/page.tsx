@@ -96,6 +96,11 @@ export default function PrivacyPage() {
           Google o Apple para iniciar sesión cuando la persona usuaria elige esa opción.
         </p>
         <p>
+          Si abres la sección Fotos de una ficha vinculada a Google Maps, el navegador solicita
+          el contenido directamente a Google. Google puede recibir datos técnicos como la dirección IP
+          y el navegador utilizado. Consulta su <a href="https://policies.google.com/privacy?hl=es">Política de privacidad</a>.
+        </p>
+        <p>
           También podrán comunicarse datos a autoridades, juzgados o terceros cuando exista una
           obligación legal, una solicitud válida o sea necesario para formular, ejercer o defender
           reclamaciones.

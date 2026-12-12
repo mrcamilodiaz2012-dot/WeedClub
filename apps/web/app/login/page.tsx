@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { createClient } from '@/utils/supabase/client';
+import { googleImportPath } from '@/lib/google-places';
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -16,10 +17,14 @@ export default function LoginPage() {
     if (provider === 'google') setIsGoogleLoading(true);
     if (provider === 'apple') setIsAppleLoading(true);
     
+    const callback = new URL('/auth/callback', window.location.origin);
+    if (new URLSearchParams(window.location.search).get('next') === googleImportPath) {
+      callback.searchParams.set('next', googleImportPath);
+    }
     await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: callback.toString(),
       },
     });
     // We don't set loading to false here because the page will redirect

@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import type { Club } from '@/types';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
+import { googleMapsBrowserKey } from '@/lib/google-places';
 
 const InteractiveMap = dynamic(() => import('../map/InteractiveMap').then(mod => mod.InteractiveMap), { ssr: false, loading: () => <div className="w-full h-full bg-gray-100 animate-pulse rounded-3xl" /> });
 const TabInfo = dynamic(() => import('./tabs/TabInfo').then(mod => mod.TabInfo));
@@ -11,6 +12,7 @@ const TabPhotosCarousel = dynamic(() => import('./tabs/TabPhotosCarousel').then(
 const TabRules = dynamic(() => import('./tabs/TabRules').then(mod => mod.TabRules));
 const TabMembership = dynamic(() => import('./tabs/TabMembership').then(mod => mod.TabMembership));
 const TabReviews = dynamic(() => import('./tabs/TabReviews').then(mod => mod.TabReviews));
+const GooglePlaceDetails = dynamic(() => import('../google-places/GooglePlaceDetails').then(mod => mod.GooglePlaceDetails), { ssr: false });
 import { MapPin, Star, X, Heart } from 'lucide-react';
 
 /**
@@ -64,12 +66,15 @@ const FLOWERS_DATA = [
 
 export function ProfileContent({ club }: ProfileContentProps) {
   const hasPhotos = Boolean(club.photos?.length);
+  const googlePhotos = googleMapsBrowserKey && club.google_place_id && club.google_maps_url
+    ? { placeId: club.google_place_id, mapsUrl: club.google_maps_url }
+    : null;
   const hasPublishedRating = club.rating != null && (club.review_count ?? 0) > 0;
   const tabs = [
     'Todo',
     ...(club.is_demo ? ['Flores'] : []),
     'Club',
-    ...(hasPhotos ? ['Fotos'] : []),
+    ...(hasPhotos || googlePhotos ? ['Fotos'] : []),
     ...(hasPublishedRating ? ['Reseñas'] : []),
   ];
   const [viewport, setViewport] = useState({
@@ -470,9 +475,10 @@ export function ProfileContent({ club }: ProfileContentProps) {
         )}
 
         {/* Fotos Section */}
-        {activeTab === 'Fotos' && hasPhotos && (
-          <section>
-            <TabPhotos club={club} />
+        {activeTab === 'Fotos' && (hasPhotos || googlePhotos) && (
+          <section className="space-y-6">
+            {hasPhotos && <TabPhotos club={club} />}
+            {googlePhotos && <GooglePlaceDetails {...googlePhotos} />}
           </section>
         )}
 

@@ -22,9 +22,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   const city = findCity(slug);
   if (!city) notFound();
 
-  const clubs = (await getActiveClubs()).filter(
-    (club) => club.city?.toLocaleLowerCase('es') === city.name.toLocaleLowerCase('es'),
-  );
+  const clubs = await getActiveClubs(100, city.name);
 
   return (
     <main className="min-h-screen bg-white pb-28">

@@ -71,6 +71,10 @@ export default function TermsPage() {
           entidad conserva plena responsabilidad sobre su organización, actividad, admisión de
           miembros y cumplimiento normativo.
         </p>
+        <p>
+          El contenido identificado como Google Maps se rige también por las{' '}
+          <a href="https://www.google.com/help/terms_maps/?hl=es">Condiciones adicionales de Google Maps</a>.
+        </p>
       </LegalSection>
 
       <LegalSection title="6. Conductas prohibidas">

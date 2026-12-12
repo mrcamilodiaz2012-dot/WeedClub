@@ -53,3 +53,15 @@
     animation: float 4s ease-in-out infinite;
   }
 }
+
+.weedclub-google-details {
+  display: block;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  color-scheme: light;
+  --gmp-collage-border-radius-outer: 18px;
+  --gmp-mat-color-surface: #fff;
+  --gmp-mat-color-on-surface: #111827;
+  --gmp-mat-color-primary: #047857;
+  --gmp-mat-font-family: var(--font-sans);
+}

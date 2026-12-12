@@ -45,6 +45,7 @@ export interface Club {
   minimum_age?: number | null;
   membership_note?: string | null;
   google_maps_url?: string | null;
+  google_place_id?: string | null;
   public_data_updated_at?: string | null;
   media_status?: 'club' | 'reference';
 }
